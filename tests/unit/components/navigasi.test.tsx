@@ -2,7 +2,8 @@
 import "@testing-library/jest-dom/vitest";
 
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -10,40 +11,88 @@ vi.mock("next/navigation", () => ({
 
 import { Navigasi } from "@/components/situs/navigasi";
 
-afterEach(cleanup);
+beforeEach(() => {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn().mockImplementation((query: string) => ({
+      matches: query === "(prefers-reduced-motion: reduce)",
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(() => false),
+    })),
+  );
+
+  vi.stubGlobal(
+    "ResizeObserver",
+    class ResizeObserverMock {
+      observe = vi.fn();
+      unobserve = vi.fn();
+      disconnect = vi.fn();
+
+      constructor(_callback: ResizeObserverCallback) {
+        void _callback;
+      }
+    },
+  );
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("Navigasi (desktop)", () => {
-  it("menampilkan item navigasi utama secara rata", () => {
+  it("menampilkan navigasi utama dalam bentuk kelompok", () => {
     render(<Navigasi />);
 
     expect(
       screen.getByRole("link", { name: "Cek Lowongan" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Edukasi" })).toBeInTheDocument();
+
     expect(
-      screen.getByRole("link", { name: "Metodologi" }),
+      screen.getByRole("button", { name: "Pelajari" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Sumber" })).toBeInTheDocument();
+
     expect(
-      screen.getByRole("link", { name: "Uji Konsistensi" }),
+      screen.getByRole("button", { name: "Transparansi" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Tentang" })).toBeInTheDocument();
+
+    expect(screen.getByRole("button", { name: "Tentang" })).toBeInTheDocument();
   });
 
-  it("tidak menampilkan tombol atau menu dropdown Transparansi", () => {
+  it("membuka dropdown Pelajari ketika tombol diklik", async () => {
+    const user = userEvent.setup();
+    render(<Navigasi />);
+
+    await user.click(screen.getByRole("button", { name: "Pelajari" }));
+
+    expect(document.querySelector('a[href="/edukasi"]')).toBeInTheDocument();
+
+    expect(document.querySelector('a[href="/metodologi"]')).toBeInTheDocument();
+  });
+
+  it("membuka dropdown Transparansi ketika tombol diklik", async () => {
+    const user = userEvent.setup();
+    render(<Navigasi />);
+
+    await user.click(screen.getByRole("button", { name: "Transparansi" }));
+
+    expect(document.querySelector('a[href="/sumber"]')).toBeInTheDocument();
+
+    expect(
+      document.querySelector('a[href="/uji-akurasi"]'),
+    ).toBeInTheDocument();
+  });
+
+  it("menyertakan link Bantuan secara langsung", () => {
     render(<Navigasi />);
 
     expect(
-      screen.queryByRole("button", { name: /transparansi/i }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("menu", { name: /transparansi/i }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("menyertakan link Bantuan", () => {
-    render(<Navigasi />);
-
-    expect(screen.getByText("Sudah terlanjur? Bantuan")).toBeInTheDocument();
+      screen.getByRole("link", { name: "Sudah terlanjur? Bantuan" }),
+    ).toBeInTheDocument();
   });
 });
