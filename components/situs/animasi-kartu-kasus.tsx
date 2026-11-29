@@ -43,8 +43,8 @@ export function AnimasiKartuKasus({ children }: { children: ReactNode }) {
         {
           autoAlpha: 1,
           y: 0,
-          duration: 1.30,
-          stagger: 0.30,
+          duration: 1.3,
+          stagger: 0.3,
           ease: "power3.out",
           clearProps: "transform,opacity,visibility",
         },
@@ -58,7 +58,7 @@ export function AnimasiKartuKasus({ children }: { children: ReactNode }) {
           },
           {
             scale: 1,
-            duration: 1.50,
+            duration: 1.5,
             stagger: 0.5,
             ease: "power2.out",
             clearProps: "transform",
