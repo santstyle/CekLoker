@@ -19,23 +19,26 @@ export function KartuKasus({ kasus }: { kasus: Kasus }) {
       className="group relative flex h-full flex-col overflow-visible rounded-3xl bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_-20px_rgb(15_23_42/0.18)] ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgb(15_23_42/0.22)]"
     >
       {/* Gambar utama */}
-      <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl bg-slate-100">
-        <Image
-          src={kasus.gambar}
-          alt={kasus.alt}
-          fill
-          quality={85}
-          sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-          data-kasus-image
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+      <div className="relative aspect-[16/10] overflow-visible rounded-t-3xl bg-slate-100">
+        {/* Wrapper khusus gambar agar tetap terpotong */}
+        <div className="absolute inset-0 overflow-hidden rounded-t-3xl">
+          <Image
+            src={kasus.gambar}
+            alt={kasus.alt}
+            fill
+            quality={85}
+            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+            data-kasus-image
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        </div>
 
-        <span className="absolute bottom-3 left-3 rounded-full bg-ink/75 px-3 py-1 font-mono text-[0.58rem] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3 z-10 rounded-full bg-ink/75 px-3 py-1 font-mono text-[0.58rem] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-sm">
           Ilustrasi
         </span>
 
         {/* Menu informasi */}
-        <details className="group/menu absolute top-3 right-3">
+        <details className="absolute top-3 right-3 z-30">
           <summary
             aria-label={`Informasi tambahan kasus ${kasus.nomor}`}
             className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full border border-white/30 bg-ink/70 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-ink [&::-webkit-details-marker]:hidden"
