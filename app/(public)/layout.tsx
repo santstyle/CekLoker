@@ -53,11 +53,17 @@ export default function LayoutPublik({
               <Navigasi />
             </Suspense>
 
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <ToggleTema />
             </div>
 
-            <MenuMobile />
+            <Suspense
+              fallback={
+                <div aria-hidden="true" className="h-11 w-11 lg:hidden" />
+              }
+            >
+              <MenuMobile />
+            </Suspense>
           </div>
         </Container>
       </header>
