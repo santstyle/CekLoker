@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
+import { AnimasiSection } from "@/components/situs/animasi-section";
+import { AnimasiCaraKerja } from "@/components/situs/animasi-cara-kerja";
+import { AnimasiRentangRisiko } from "@/components/situs/animasi-rentang-risiko";
+import { AnimasiKartuKasus } from "@/components/situs/animasi-kartu-kasus";
+import { AnimasiHero } from "@/components/situs/animasi-hero";
+import { KartuKasus } from "@/components/situs/kartu-kasus";
 import { Container } from "@/components/ui/container";
 import gambarKasus01 from "@/public/images/liputan/kasus-01.jpg";
 import gambarKasus02 from "@/public/images/liputan/kasus-02.jpg";
@@ -193,73 +198,86 @@ const PASAL = [
 export default function Beranda() {
   return (
     <div className="relative bg-cream text-ink">
-      {/* ============ HERO: kanvas terang dengan kubah setengah lingkaran ============ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#e7ebf5] via-[#edf0f8] to-cream dark:from-ink-deep dark:via-[#0b1120] dark:to-cream">
-        <Container
-          ukuran="penuh"
-          className="relative pt-14 text-center sm:pt-20"
-        >
-          <p className="mx-auto inline-flex items-center gap-2.5 rounded-full bg-white/70 py-1.5 pr-4 pl-2 font-mono text-[0.6rem] font-medium tracking-[0.2em] text-ink uppercase ring-1 ring-ink/10 backdrop-blur-sm">
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full bg-gradient-to-r from-sky-400 to-blue-600"
-            />
-            Alat pra-lamaran · Ketenagakerjaan Indonesia
-          </p>
-          <h1 className="mx-auto mt-6 max-w-5xl font-display text-[clamp(2.75rem,7.4vw,5.5rem)] leading-[1.0] font-extrabold tracking-tight text-balance text-ink">
-            Kerja yang layak dimulai dari iklan yang{" "}
-            <span className="teks-gradasi">jujur.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-xl">
-            Tempel iklan lowongan Anda. CekLoker memindainya dengan{" "}
-            {JUMLAH_ATURAN} aturan baku ketenagakerjaan Indonesia, lalu menjawab
-            dengan bukti dan rujukan pasal.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/cek"
-              className="inline-flex min-h-14 items-center rounded-full bg-ink px-9 text-base font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e293b]"
-            >
-              Cek lowongan sekarang
-            </Link>
-            <Link
-              href="/metodologi"
-              className="inline-flex min-h-14 items-center rounded-full bg-white/60 px-8 text-base font-semibold text-slate-700 ring-1 ring-ink/15 backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-ink"
-            >
-              Lihat metodologi
-            </Link>
-          </div>
-          <p className="mt-6 font-mono text-[0.62rem] tracking-[0.2em] text-muted uppercase">
-            <AngkaHitung angka={JUMLAH_ATURAN} /> aturan baku&ensp;·&ensp;0
-            akun&ensp;·&ensp;0 teks disimpan
-          </p>
-        </Container>
-
-        <KubahAurora />
-
-        {/* Kartu laporan ilustrasi, mengambang di atas puncak kubah */}
-        <div className="relative z-10 -mt-[calc(clamp(14rem,32vw,34rem)_-_8rem)] pb-16 sm:pb-20">
-          <ul
-            aria-label="Contoh laporan risiko dari iklan contoh"
-            className="flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-4 pb-4 lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-3 lg:items-start lg:gap-5 lg:overflow-visible lg:px-6 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+      <AnimasiHero>
+        {/* ============ HERO: kanvas terang dengan kubah setengah lingkaran ============ */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#e7ebf5] via-[#edf0f8] to-cream dark:from-ink-deep dark:via-[#0b1120] dark:to-cream">
+          <Container
+            ukuran="penuh"
+            className="relative pt-14 text-center sm:pt-20"
           >
-            {CONTOH_LAPORAN.map((contoh, indeks) => (
-              <KartuContohLaporan
-                key={contoh.id}
-                contoh={contoh}
-                indeks={indeks}
-              />
-            ))}
-          </ul>
-          <p className="mt-2 text-center font-mono text-[0.56rem] tracking-[0.16em] text-slate-600 uppercase lg:hidden">
-            Geser untuk melihat contoh lain
-          </p>
-          <p className="mx-auto mt-4 max-w-xl px-6 text-center text-[0.68rem] leading-relaxed text-slate-600">
-            Ilustrasi dengan iklan contoh, bukan data pengguna. CekLoker tidak
-            pernah memberi vonis.
-          </p>
-        </div>
-      </section>
+            <p
+              data-hero="eyebrow"
+              className="ring-0.5 mx-auto inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-4 font-mono text-[0.6rem] font-medium tracking-[0.2em] text-ink uppercase ring-ink/10 backdrop-blur-sm"
+            >
+              Alat pra-lamaran · Ketenagakerjaan Indonesia
+            </p>
+            <h1
+              data-hero="title"
+              className="mx-auto mt-6 max-w-5xl font-display text-[clamp(2.75rem,7.4vw,5.5rem)] leading-[1.0] font-extrabold tracking-tight text-balance text-ink"
+            >
+              Kerja yang layak dimulai dari iklan yang{" "}
+              <span className="teks-gradasi">jujur.</span>
+            </h1>
+            <p
+              data-hero="description"
+              className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-xl"
+            >
+              Tempel iklan lowongan Anda. CekLoker memindainya dengan{" "}
+              {JUMLAH_ATURAN} aturan baku ketenagakerjaan Indonesia, lalu
+              menjawab dengan bukti dan rujukan pasal.
+            </p>
+            <div
+              data-hero="actions"
+              className="mt-8 flex flex-wrap items-center justify-center gap-3"
+            >
+              <Link
+                href="/cek"
+                className="inline-flex min-h-14 items-center rounded-full bg-ink px-9 text-base font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e293b]"
+              >
+                Cek lowongan sekarang
+              </Link>
+              <Link
+                href="/metodologi"
+                className="inline-flex min-h-14 items-center rounded-full bg-white/60 px-8 text-base font-semibold text-slate-700 ring-1 ring-ink/15 backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-ink"
+              >
+                Lihat metodologi
+              </Link>
+            </div>
+            <p
+              data-hero="stat"
+              className="mt-6 font-mono text-[0.62rem] tracking-[0.2em] text-muted uppercase"
+            >
+              <AngkaHitung angka={JUMLAH_ATURAN} /> aturan baku&ensp;·&ensp;0
+              akun&ensp;·&ensp;0 teks disimpan
+            </p>
+          </Container>
+
+          <KubahAurora />
+
+          {/* Kartu laporan ilustrasi, mengambang di atas puncak kubah */}
+          <div className="relative z-10 -mt-[calc(clamp(14rem,32vw,34rem)_-_8rem)] pb-16 sm:pb-20">
+            <ul
+              aria-label="Contoh laporan risiko dari iklan contoh"
+              className="flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-4 pb-4 lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-3 lg:items-start lg:gap-5 lg:overflow-visible lg:px-6 lg:pb-0 [&::-webkit-scrollbar]:hidden"
+            >
+              {CONTOH_LAPORAN.map((contoh, indeks) => (
+                <KartuContohLaporan
+                  key={contoh.id}
+                  contoh={contoh}
+                  indeks={indeks}
+                />
+              ))}
+            </ul>
+            <p className="mt-2 text-center font-mono text-[0.56rem] tracking-[0.16em] text-slate-600 uppercase lg:hidden">
+              Geser untuk melihat contoh lain
+            </p>
+            <p className="mx-auto mt-4 max-w-xl px-6 text-center text-[0.68rem] leading-relaxed text-slate-600">
+              Ilustrasi dengan iklan contoh, bukan data pengguna. CekLoker tidak
+              pernah memberi vonis.
+            </p>
+          </div>
+        </section>
+      </AnimasiHero>
 
       {/* ============ Strip marquee pola ============ */}
       <div
@@ -304,83 +322,20 @@ export default function Beranda() {
             </div>
           </Reveal>
 
-          <div
-            role="list"
-            className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
-          >
-            {KASUS.map((kasus, indeks) => (
-              <Reveal
-                key={kasus.nomor}
-                delay={indeks * 90}
-                role="listitem"
-                className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_-20px_rgb(15_23_42/0.18)] ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5"
-              >
-                <div className="relative">
-                  <Image
-                    src={kasus.gambar}
-                    alt={kasus.alt}
-                    quality={85}
-                    className="aspect-[16/9] w-full"
-                    sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  />
-                  <span className="absolute bottom-3 left-3 rounded-full bg-ink/70 px-2.5 py-0.5 font-mono text-[0.55rem] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">
-                    Ilustrasi
-                  </span>
+          <AnimasiKartuKasus>
+            <div
+              role="list"
+              aria-label="Liputan kasus penipuan lowongan kerja"
+              className="mt-12 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4"
+            >
+              {KASUS.map((kasus) => (
+                <div key={kasus.nomor} role="listitem" className="h-full">
+                  <KartuKasus kasus={kasus} />
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[0.56rem] leading-snug font-semibold tracking-[0.12em] text-muted uppercase">
-                      {kasus.nomor} · {kasus.sumber}
-                    </span>
-                    <span className="shrink-0 font-mono text-[0.56rem] leading-snug font-medium tracking-[0.12em] text-muted uppercase">
-                      {kasus.tanggal}
-                    </span>
-                  </div>
-                  <blockquote className="mt-4 text-[1.02rem] leading-snug font-extrabold text-ink">
-                    “{kasus.judul}”
-                  </blockquote>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {kasus.ringkas}
-                  </p>
-                  <div className="mt-5 border-t border-slate-100 pt-4">
-                    <p className="font-mono text-[0.58rem] font-semibold tracking-[0.18em] text-muted uppercase">
-                      Aturan yang membaca pola ini
-                    </p>
-                    <ul className="mt-2 flex flex-col gap-1.5">
-                      {kasus.aturan.map((aturan) => (
-                        <li
-                          key={aturan}
-                          className="flex items-start gap-2 text-xs leading-snug text-slate-600"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 size-1 shrink-0 rounded-full bg-blue-500"
-                          />
-                          {aturan}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="mt-auto pt-5">
-                    <a
-                      href={kasus.tautan}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-aksen underline-offset-4 transition-colors hover:underline"
-                    >
-                      Baca liputan asli
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                    <p className="mt-2 font-mono text-[0.62rem] leading-snug text-slate-500">
-                      Verifikasi: ikut membuka artikel asli dan cocokkan kutipan
-                      di atas. Data berjalan berubah — CekLoker tidak menyimpan
-                      konten pihak ketiga di server.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+              ))}
+            </div>
+          </AnimasiKartuKasus>
+
           <Reveal delay={360}>
             <div className="mt-10 flex flex-col items-center gap-2.5">
               <a
@@ -427,31 +382,35 @@ export default function Beranda() {
       {/* ============ Rentang risiko: kartu gradasi lembut ============ */}
       <section className="py-16 sm:py-24">
         <Container ukuran="penuh">
-          <Reveal varian="kiri">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase">
-                  Bukan vonis
-                </p>
-                <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-ink">
-                  Bukan angka hitam putih.{" "}
-                  <span className="teks-gradasi">Rentang risiko</span>, dengan
-                  buktinya di meja Anda.
-                </h2>
-              </div>
-              <p className="max-w-[16rem] font-mono text-[0.6rem] leading-relaxed tracking-[0.16em] text-muted uppercase">
-                Spektrum skor 0 – 100 · tiga rentang
-              </p>
-            </div>
-          </Reveal>
+          <AnimasiRentangRisiko>
+            <div data-rentang-heading>
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div>
+                  <p className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase">
+                    Bukan vonis
+                  </p>
+                  <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-ink">
+                    Bukan angka hitam putih.{" "}
+                    <span className="teks-gradasi">Rentang risiko</span>, dengan
+                    buktinya di meja Anda.
+                  </h2>
+                </div>
 
-          <Reveal delay={120}>
+                <p className="max-w-[16rem] font-mono text-[0.6rem] leading-relaxed tracking-[0.16em] text-muted uppercase">
+                  Spektrum skor 0 – 100 · tiga rentang
+                </p>
+              </div>
+            </div>
+
             <div
               aria-hidden="true"
+              data-rentang-spectrum
               className="spektrum mt-10 h-2.5 w-full rounded-full bg-[linear-gradient(90deg,#2563eb_0%,#2563eb_15%,#f59e0b_15%,#f59e0b_45%,#e11d48_45%,#e11d48_100%)]"
             />
+
             <div
               aria-hidden="true"
+              data-rentang-labels
               className="mt-2 flex justify-between font-mono text-[0.6rem] tracking-[0.16em] text-muted uppercase"
             >
               <span className="w-[15%] text-center">
@@ -464,143 +423,190 @@ export default function Beranda() {
                 {`${BATAS_BAND.tinggi}–100`}
               </span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-600">
+
+            <p
+              data-rentang-note
+              className="mt-3 text-xs leading-relaxed text-slate-600"
+            >
               {KETERANGAN_BAND.catatan}
             </p>
-          </Reveal>
 
-          <div role="list" className="mt-8 grid gap-5 md:grid-cols-3">
-            {RENTANG.map((band, indeks) => (
-              <Reveal
-                key={band.label}
-                delay={indeks * 100}
-                role="listitem"
-                className={`group flex flex-col rounded-3xl bg-gradient-to-b p-6 ring-1 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgb(15_23_42/0.25)] sm:p-7 ${band.kartu}`}
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span
-                    className={`inline-flex rounded-full px-4 py-1.5 font-mono text-[0.65rem] font-semibold tracking-[0.18em] uppercase ${band.chip}`}
+            <div role="list" className="mt-8 grid gap-5 md:grid-cols-3">
+              {RENTANG.map((band) => (
+                <article
+                  key={band.label}
+                  data-rentang-card
+                  role="listitem"
+                  className={`group flex flex-col rounded-3xl bg-gradient-to-b p-6 ring-1 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgb(15_23_42/0.25)] sm:p-7 ${band.kartu}`}
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <span
+                      data-rentang-detail
+                      className={`inline-flex rounded-full px-4 py-1.5 font-mono text-[0.65rem] font-semibold tracking-[0.18em] uppercase ${band.chip}`}
+                    >
+                      {band.label}
+                    </span>
+
+                    <span
+                      data-rentang-detail
+                      aria-hidden="true"
+                      className="font-display text-5xl leading-none font-extrabold text-ink/10 transition-colors duration-300 group-hover:text-ink/20"
+                    >
+                      {band.nomor}
+                    </span>
+                  </div>
+
+                  <p
+                    data-rentang-detail
+                    className="mt-5 font-mono text-[0.6rem] tracking-[0.18em] text-muted uppercase"
                   >
-                    {band.label}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-5xl leading-none font-extrabold text-ink/10 transition-colors duration-300 group-hover:text-ink/20"
+                    {band.skor}
+                    <span className="mt-1 block tracking-normal normal-case">
+                      {band.syarat}
+                    </span>
+                  </p>
+
+                  <h3
+                    data-rentang-detail
+                    className="mt-2 font-display text-xl font-extrabold text-ink sm:text-2xl"
                   >
-                    {band.nomor}
-                  </span>
-                </div>
-                <p className="mt-5 font-mono text-[0.6rem] tracking-[0.18em] text-muted uppercase">
-                  {band.skor}
-                  <span className="mt-1 block tracking-normal normal-case">
-                    {band.syarat}
-                  </span>
-                </p>
-                <h3 className="mt-2 font-display text-xl font-extrabold text-ink sm:text-2xl">
-                  {band.status}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  {band.saran}
-                </p>
-              </Reveal>
-            ))}
-          </div>
+                    {band.status}
+                  </h3>
+
+                  <p
+                    data-rentang-detail
+                    className="mt-3 text-sm leading-relaxed text-slate-600"
+                  >
+                    {band.saran}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </AnimasiRentangRisiko>
         </Container>
       </section>
 
       {/* ============ Cara kerja: tiga kartu gradasi ============ */}
       <section className="border-y border-line bg-paper py-16 sm:py-24">
         <Container ukuran="penuh">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase">
-                  Cara kerja
-                </p>
-                <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-ink">
-                  Tempel iklannya.{" "}
-                  <span className="teks-gradasi">Buktinya kembali.</span>
-                </h2>
-              </div>
-              <Link
-                href="/cek"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e293b]"
-              >
-                Coba sekarang
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </Reveal>
+          <AnimasiCaraKerja>
+            <div data-cara-heading>
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div>
+                  <p className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase">
+                    Cara kerja
+                  </p>
+                  <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-ink">
+                    Tempel iklannya.{" "}
+                    <span className="teks-gradasi">Buktinya kembali.</span>
+                  </h2>
+                </div>
 
-          <div role="list" className="mt-12 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                nomor: "01",
-                tag: "Masukan",
-                judul: "Tempel teks atau unggah poster",
-                teks: "Salin iklan lowongan dari mana pun Anda menemukannya, lalu tempel teks atau unggah poster iklannya di halaman Cek.",
-              },
-              {
-                nomor: "02",
-                tag: "Proses",
-                judul: "Mesin membaca",
-                teks: `${JUMLAH_ATURAN} aturan baku ketenagakerjaan memindai pola: pungutan biaya, kontak pribadi, jam kerja melebihi batas, dan lainnya.`,
-              },
-              {
-                nomor: "03",
-                tag: "Keluaran",
-                judul: "Anda terima jawabannya",
-                teks: "Kutipan asli dari iklan, pasal yang dilanggar, dan rentang risiko. Keputusan akhir tetap di tangan Anda.",
-              },
-            ].map((langkah, indeks) => (
-              <Reveal
-                key={langkah.nomor}
-                delay={indeks * 100}
-                role="listitem"
-                className="group flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_-20px_rgb(15_23_42/0.18)] ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 font-mono text-sm font-semibold text-white shadow-lg"
+                <Link
+                  href="/cek"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e293b]"
                 >
-                  {langkah.nomor}
-                </span>
-                <h3 className="mt-5 font-display text-2xl font-extrabold text-ink">
-                  {langkah.judul}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {langkah.teks}
-                </p>
-                <p className="teks-gradasi mt-auto pt-6 font-mono text-[0.62rem] font-semibold tracking-[0.24em] uppercase">
-                  {langkah.tag}
-                </p>
-              </Reveal>
-            ))}
-          </div>
+                  Coba sekarang
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
 
-          <Reveal delay={220}>
-            <p className="mt-10 text-center font-mono text-[0.62rem] tracking-[0.2em] text-muted uppercase">
+            <div role="list" className="mt-12 grid gap-5 md:grid-cols-3">
+              {[
+                {
+                  nomor: "01",
+                  tag: "Masukan",
+                  judul: "Tempel teks atau unggah poster",
+                  teks: "Salin iklan lowongan dari mana pun Anda menemukannya, lalu tempel teks atau unggah poster iklannya di halaman Cek.",
+                },
+                {
+                  nomor: "02",
+                  tag: "Proses",
+                  judul: "Mesin membaca",
+                  teks: `${JUMLAH_ATURAN} aturan baku ketenagakerjaan memindai pola: pungutan biaya, kontak pribadi, jam kerja melebihi batas, dan lainnya.`,
+                },
+                {
+                  nomor: "03",
+                  tag: "Keluaran",
+                  judul: "Anda terima jawabannya",
+                  teks: "Kutipan asli dari iklan, pasal yang dilanggar, dan rentang risiko. Keputusan akhir tetap di tangan Anda.",
+                },
+              ].map((langkah) => (
+                <article
+                  key={langkah.nomor}
+                  data-cara-card
+                  role="listitem"
+                  className="group flex flex-col rounded-3xl bg-white p-7 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_-20px_rgb(15_23_42/0.18)] ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5"
+                >
+                  <span
+                    data-cara-detail
+                    aria-hidden="true"
+                    className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 font-mono text-sm font-semibold text-white shadow-lg"
+                  >
+                    {langkah.nomor}
+                  </span>
+
+                  <h3
+                    data-cara-detail
+                    className="mt-5 font-display text-2xl font-extrabold text-ink"
+                  >
+                    {langkah.judul}
+                  </h3>
+
+                  <p
+                    data-cara-detail
+                    className="mt-2 text-sm leading-relaxed text-muted"
+                  >
+                    {langkah.teks}
+                  </p>
+
+                  <p
+                    data-cara-detail
+                    className="teks-gradasi mt-auto pt-6 font-mono text-[0.62rem] font-semibold tracking-[0.24em] uppercase"
+                  >
+                    {langkah.tag}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <p
+              data-cara-footer
+              className="mt-10 text-center font-mono text-[0.62rem] tracking-[0.2em] text-muted uppercase"
+            >
               Tanpa akun&ensp;·&ensp;Poster diproses di
               peramban&ensp;·&ensp;Tanpa penyimpanan teks
             </p>
-          </Reveal>
+          </AnimasiCaraKerja>
         </Container>
       </section>
 
       {/* ============ Dasar hukum: register pasal ============ */}
       <section className="py-16 sm:py-24">
         <Container ukuran="penuh">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal varian="kiri" className="lg:col-span-4">
-              <div>
-                <p className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase">
+          <AnimasiSection>
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-4">
+                <p
+                  data-gsap="eyebrow"
+                  className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase"
+                >
                   Dasar hukum
                 </p>
-                <h2 className="mt-4 font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-ink">
+
+                <h2
+                  data-gsap="heading"
+                  className="mt-4 font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] font-extrabold tracking-tight text-ink"
+                >
                   Setiap temuan,{" "}
                   <span className="teks-gradasi">pasalnya ikut.</span>
                 </h2>
-                <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
+
+                <p
+                  data-gsap="content"
+                  className="mt-5 max-w-md text-base leading-relaxed text-muted"
+                >
                   Tidak ada aturan karangan. Setiap indikator terhubung ke
                   peraturan ketenagakerjaan Indonesia yang berlaku, dan Anda
                   bisa membacanya sendiri. Hasilnya juga bisa Anda uji sendiri
@@ -613,7 +619,9 @@ export default function Beranda() {
                   </Link>
                   .
                 </p>
+
                 <Link
+                  data-gsap="action"
                   href="/metodologi"
                   className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-ink ring-1 ring-ink/15 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
@@ -621,50 +629,58 @@ export default function Beranda() {
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
-            </Reveal>
 
-            <Reveal delay={150} varian="kanan" className="lg:col-span-8">
-              <ol className="divide-y divide-slate-100 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_-20px_rgb(15_23_42/0.18)] ring-1 ring-line">
-                {PASAL.map((item) => (
-                  <li
-                    key={item.pasal}
-                    className="grid gap-2 p-6 transition-colors hover:bg-slate-50 sm:grid-cols-12 sm:gap-6"
-                  >
-                    <span className="font-mono text-[0.72rem] leading-snug font-semibold text-aksen sm:col-span-4">
-                      {item.pasal}
-                    </span>
-                    <span className="text-sm leading-relaxed text-slate-600 sm:col-span-8">
-                      {item.teks}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          </div>
+              <div className="lg:col-span-8">
+                <ol className="divide-y divide-slate-100 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_16px_40px_-20px_rgb(15_23_42/0.18)] ring-1 ring-line">
+                  {PASAL.map((item) => (
+                    <li
+                      key={item.pasal}
+                      data-gsap="item"
+                      className="grid gap-2 p-6 transition-colors hover:bg-slate-50 sm:grid-cols-12 sm:gap-6"
+                    >
+                      <span className="font-mono text-[0.72rem] leading-snug font-semibold text-aksen sm:col-span-4">
+                        {item.pasal}
+                      </span>
+
+                      <span className="text-sm leading-relaxed text-slate-600 sm:col-span-8">
+                        {item.teks}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </AnimasiSection>
         </Container>
       </section>
 
       {/* ============ FAQ ============ */}
       <section className="border-t border-line bg-paper py-16 sm:py-24">
         <Container ukuran="penuh">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <Reveal varian="kiri" className="lg:col-span-4">
-              <div>
-                <p className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase">
+          <AnimasiSection>
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-4">
+                <p
+                  data-gsap="eyebrow"
+                  className="font-mono text-[0.65rem] font-semibold tracking-[0.22em] text-aksen uppercase"
+                >
                   FAQ
                 </p>
-                <h2 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.02] font-extrabold tracking-tight text-ink">
+
+                <h2
+                  data-gsap="heading"
+                  className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.02] font-extrabold tracking-tight text-ink"
+                >
                   Pertanyaan yang <span className="teks-gradasi">sering</span>{" "}
                   diajukan.
                 </h2>
               </div>
-            </Reveal>
-            <Reveal delay={150} varian="kanan" className="lg:col-span-8">
-              <div>
+
+              <div data-gsap="content" className="lg:col-span-8">
                 <Faq butir={FAQ} />
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </AnimasiSection>
         </Container>
       </section>
 
@@ -674,26 +690,39 @@ export default function Beranda() {
           ukuran="penuh"
           className="relative flex flex-col items-center text-center"
         >
-          <Reveal varian="zoom">
-            <p className="font-mono text-[0.62rem] font-semibold tracking-[0.26em] text-blue-200/90 uppercase">
+          <AnimasiSection>
+            <p
+              data-gsap="eyebrow"
+              className="font-mono text-[0.62rem] font-semibold tracking-[0.26em] text-blue-200/90 uppercase"
+            >
               Cek dulu, baru lamar
             </p>
-            <h2 className="mt-5 font-display text-[clamp(3rem,8.5vw,6rem)] leading-[1.0] font-extrabold tracking-tight text-balance">
+
+            <h2
+              data-gsap="heading"
+              className="mt-5 font-display text-[clamp(3rem,8.5vw,6rem)] leading-[1.0] font-extrabold tracking-tight text-balance"
+            >
               Baca iklannya.
               <br />
               <span className="teks-gradasi-terang">Baru lamar.</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-blue-100/90">
+
+            <p
+              data-gsap="content"
+              className="mx-auto mt-6 max-w-md text-base leading-relaxed text-blue-100/90"
+            >
               Gratis, tanpa daftar akun. Teks iklan Anda tidak pernah disimpan
               di server kami.
             </p>
+
             <Link
+              data-gsap="action"
               href="/cek"
               className="mt-10 inline-flex min-h-14 items-center rounded-full bg-white px-10 text-lg font-semibold text-ink shadow-[0_10px_40px_-10px_rgb(255_255_255/0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50"
             >
               Cek lowongan sekarang
             </Link>
-          </Reveal>
+          </AnimasiSection>
         </Container>
       </section>
     </div>

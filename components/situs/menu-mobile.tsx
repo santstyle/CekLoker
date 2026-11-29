@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import gsap from "gsap";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
 
@@ -10,6 +17,10 @@ import { ToggleTema } from "@/components/situs/toggle-tema";
 import { cn } from "@/components/ui/cn";
 
 export function MenuMobile() {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLButtonElement>(null);
+  const pertamaKaliRef = useRef(true);
+
   const [terbuka, setTerbuka] = useState(false);
   const [grupTerbuka, setGrupTerbuka] = useState<string | null>(null);
   const pathname = usePathname() ?? "";
@@ -46,6 +57,120 @@ export function MenuMobile() {
     () => true,
     () => false,
   );
+
+  // Animasi panel dan overlay mobile.
+  useLayoutEffect(() => {
+    if (!mounted) return;
+
+    const panel = panelRef.current;
+    const overlay = overlayRef.current;
+
+    if (!panel || !overlay) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    // Kondisi awal setelah portal terpasang.
+    if (pertamaKaliRef.current) {
+      pertamaKaliRef.current = false;
+
+      gsap.set(panel, {
+        autoAlpha: 0,
+        y: -12,
+        scale: 0.98,
+      });
+
+      gsap.set(overlay, { autoAlpha: 0 });
+
+      return;
+    }
+
+    gsap.killTweensOf([panel, overlay]);
+
+    const items = panel.querySelectorAll(
+      "nav > section, nav > a, .menu-cta-spin",
+    );
+
+    gsap.killTweensOf(items);
+
+    if (reduceMotion) {
+      gsap.set(panel, {
+        autoAlpha: terbuka ? 1 : 0,
+        y: 0,
+        scale: 1,
+      });
+
+      gsap.set(overlay, {
+        autoAlpha: terbuka ? 1 : 0,
+      });
+
+      gsap.set(items, {
+        autoAlpha: terbuka ? 1 : 0,
+        y: 0,
+      });
+
+      return;
+    }
+
+    if (terbuka) {
+      gsap.to(overlay, {
+        autoAlpha: 1,
+        duration: 0.25,
+        ease: "power2.out",
+      });
+
+      gsap.fromTo(
+        panel,
+        {
+          autoAlpha: 0,
+          y: -12,
+          scale: 0.98,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.35,
+          ease: "power3.out",
+        },
+      );
+
+      gsap.fromTo(
+        items,
+        {
+          autoAlpha: 0,
+          y: 10,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.3,
+          stagger: 0.045,
+          delay: 0.08,
+          ease: "power2.out",
+        },
+      );
+    } else {
+      gsap.to(panel, {
+        autoAlpha: 0,
+        y: -8,
+        scale: 0.98,
+        duration: 0.25,
+        ease: "power2.inOut",
+      });
+
+      gsap.to(overlay, {
+        autoAlpha: 0,
+        duration: 0.25,
+        ease: "power2.inOut",
+      });
+    }
+
+    return () => {
+      gsap.killTweensOf([panel, overlay, ...items]);
+    };
+  }, [terbuka, mounted]);
 
   function tutup() {
     setTerbuka(false);
@@ -108,29 +233,24 @@ export function MenuMobile() {
           <>
             {/* Overlay */}
             <button
+              ref={overlayRef}
               type="button"
               tabIndex={-1}
               aria-label="Tutup menu"
               onClick={tutup}
-              className={cn(
-                "fixed inset-x-0 top-16 bottom-0 z-40 bg-black/20 backdrop-blur-sm sm:top-20",
-                "transition-opacity duration-300 ease-out motion-reduce:transition-none",
-                terbuka
-                  ? "visible opacity-100"
-                  : "pointer-events-none invisible opacity-0",
-              )}
+              aria-hidden={!terbuka}
+              style={{ pointerEvents: terbuka ? "auto" : "none" }}
+              className="fixed inset-x-0 top-16 bottom-0 z-40 bg-black/20 backdrop-blur-sm sm:top-20"
             />
 
             {/* Menu panel */}
             <div
               id="menu-mobile"
-              className={cn(
-                "fixed top-16 right-2 z-50 mt-2 flex max-h-[calc(100dvh-6rem)] w-56 flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-lg sm:top-20",
-                "origin-top-right transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none",
-                terbuka
-                  ? "visible translate-y-0 scale-100 opacity-100"
-                  : "pointer-events-none invisible -translate-y-3 scale-[0.98] opacity-0",
-              )}
+              ref={panelRef}
+              aria-hidden={!terbuka}
+              inert={!terbuka}
+              style={{ pointerEvents: terbuka ? "auto" : "none" }}
+              className="fixed top-16 right-3 z-50 mt-2 flex max-h-[calc(100dvh-6rem)] w-56 origin-top-right flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-lg sm:top-20"
             >
               <nav
                 aria-label="Navigasi mobile"

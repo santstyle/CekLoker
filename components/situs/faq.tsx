@@ -1,6 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
+
+import gsap from "gsap";
 
 import { cn } from "@/components/ui/cn";
 
@@ -9,13 +11,118 @@ export type ButirFaq = {
   jawaban: string;
 };
 
-/**
- * Accordion FAQ: keyboard-native (button), satu panel terbuka sekaligus.
- * Jawaban tetap dirender di DOM, jadi bisa dibaca tanpa JS.
- */
 export function Faq({ butir }: { butir: readonly ButirFaq[] }) {
   const dasarId = useId();
   const [buka, setBuka] = useState(0);
+
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const animasiRefs = useRef<(gsap.core.Tween | null)[]>([]);
+
+  useLayoutEffect(() => {
+    const panel = panelRefs.current;
+    const animasi = animasiRefs.current;
+
+    panel.forEach((elemen, indeks) => {
+      if (!elemen) return;
+
+      gsap.set(elemen, {
+        display: indeks === 0 ? "block" : "none",
+        height: indeks === 0 ? "auto" : 0,
+        autoAlpha: indeks === 0 ? 1 : 0,
+        overflow: "hidden",
+      });
+    });
+
+    return () => {
+      animasi.forEach((tween) => tween?.kill());
+    };
+  }, []);
+
+  function ubahPanel(indeks: number) {
+    const indeksLama = buka;
+    const panelLama = panelRefs.current[indeksLama];
+    const panelBaru = panelRefs.current[indeks];
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    // Hentikan animasi sebelumnya agar tidak saling bertabrakan.
+    animasiRefs.current.forEach((animasi) => animasi?.kill());
+
+    if (indeksLama === indeks) {
+      const panel = panelRefs.current[indeks];
+
+      if (!panel) return;
+
+      if (reduceMotion) {
+        gsap.set(panel, {
+          display: "none",
+          height: 0,
+          autoAlpha: 0,
+        });
+      } else {
+        animasiRefs.current[indeks] = gsap.to(panel, {
+          height: 0,
+          autoAlpha: 0,
+          duration: 0.35,
+          ease: "power2.inOut",
+          onComplete: () => {
+            gsap.set(panel, { display: "none" });
+          },
+        });
+      }
+
+      setBuka(-1);
+      return;
+    }
+
+    // Tutup panel sebelumnya.
+    if (panelLama) {
+      if (reduceMotion) {
+        gsap.set(panelLama, {
+          display: "none",
+          height: 0,
+          autoAlpha: 0,
+        });
+      } else {
+        animasiRefs.current[indeksLama] = gsap.to(panelLama, {
+          height: 0,
+          autoAlpha: 0,
+          duration: 0.3,
+          ease: "power2.inOut",
+          onComplete: () => {
+            gsap.set(panelLama, { display: "none" });
+          },
+        });
+      }
+    }
+
+    // Buka panel yang dipilih.
+    if (panelBaru) {
+      gsap.set(panelBaru, {
+        display: "block",
+        height: 0,
+        autoAlpha: 0,
+        overflow: "hidden",
+      });
+
+      if (reduceMotion) {
+        gsap.set(panelBaru, {
+          height: "auto",
+          autoAlpha: 1,
+        });
+      } else {
+        animasiRefs.current[indeks] = gsap.to(panelBaru, {
+          height: "auto",
+          autoAlpha: 1,
+          duration: 0.65,
+          ease: "power3.out",
+        });
+      }
+    }
+
+    setBuka(indeks);
+  }
 
   return (
     <div className="divide-y divide-line border-y border-line">
@@ -31,12 +138,13 @@ export function Faq({ butir }: { butir: readonly ButirFaq[] }) {
               id={idTombol}
               aria-expanded={terbuka}
               aria-controls={idPanel}
-              onClick={() => setBuka(terbuka ? -1 : indeks)}
+              onClick={() => ubahPanel(indeks)}
               className="flex min-h-11 w-full items-center justify-between gap-6 py-5 text-left"
             >
               <span className="text-base font-semibold text-ink sm:text-lg">
                 {item.pertanyaan}
               </span>
+
               <span
                 aria-hidden="true"
                 className={cn(
@@ -56,12 +164,20 @@ export function Faq({ butir }: { butir: readonly ButirFaq[] }) {
                 </svg>
               </span>
             </button>
+
             <div
+              ref={(el) => {
+                panelRefs.current[indeks] = el;
+              }}
               id={idPanel}
               role="region"
               aria-labelledby={idTombol}
-              hidden={!terbuka}
+              aria-hidden={!terbuka}
               className="pb-5"
+              style={{
+                display: terbuka ? "block" : "none",
+                overflow: "hidden",
+              }}
             >
               <p className="max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
                 {item.jawaban}

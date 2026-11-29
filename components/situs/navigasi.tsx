@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import gsap from "gsap";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -9,24 +10,26 @@ import { cn } from "@/components/ui/cn";
 
 export function Navigasi() {
   const pathname = usePathname();
-  const [menuTerbuka, setMenuTerbuka] = useState<string | null>(null);
-  const [pathnameSebelumnya, setPathnameSebelumnya] = useState(pathname);
-
-  // Reset dropdown ketika URL berubah.
-  if (pathnameSebelumnya !== pathname) {
-    setPathnameSebelumnya(pathname);
-    setMenuTerbuka(null);
-  }
 
   const navigasiRef = useRef<HTMLElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const tombolRef = useRef<HTMLButtonElement[]>([]);
   const itemRefs = useRef<Map<string, HTMLElement>>(new Map());
+
+  const [menuTerbuka, setMenuTerbuka] = useState<string | null>(null);
+  const [pathnameSebelumnya, setPathnameSebelumnya] = useState(pathname);
 
   const [indikator, setIndikator] = useState({
     left: 0,
     width: 0,
     visible: false,
   });
+
+  // Reset dropdown ketika URL berubah.
+  if (pathnameSebelumnya !== pathname) {
+    setPathnameSebelumnya(pathname);
+    setMenuTerbuka(null);
+  }
 
   function isAktif(href: string) {
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -42,28 +45,88 @@ export function Navigasi() {
       ? `group:${groupAktif.label}`
       : null;
 
-  // Perbarui posisi indikator sesuai menu aktif.
+  // Entrance animation navbar desktop.
   useLayoutEffect(() => {
-    const navElement = navigasiRef.current;
-    const targetElement = itemAktif
-      ? itemRefs.current.get(itemAktif)
-      : undefined;
+    const nav = navigasiRef.current;
 
-    if (!navElement || !targetElement) {
-      setIndikator((current) => ({
-        ...current,
-        visible: false,
-      }));
+    if (!nav) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
+    const ctx = gsap.context(() => {
+      const items = nav.querySelectorAll('[data-nav-entrance="item"]');
+
+      const action = nav.querySelector('[data-nav-entrance="action"]');
+
+      const timeline = gsap.timeline({
+        delay: 0.15,
+      });
+
+      timeline.fromTo(
+        items,
+        {
+          autoAlpha: 0,
+          y: 12,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+        },
+      );
+
+      if (action) {
+        timeline.fromTo(
+          action,
+          {
+            autoAlpha: 0,
+            y: 8,
+            scale: 0.96,
+          },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.5,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+          },
+          "-=0.3",
+        );
+      }
+    }, nav);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Perbarui posisi indikator sesuai menu aktif.
+  useLayoutEffect(() => {
+    const nav = navigasiRef.current;
+
+    if (!nav) return;
+
     const updateIndikator = () => {
-      const navRect = navElement.getBoundingClientRect();
-      const targetRect = targetElement.getBoundingClientRect();
+      const item = itemAktif ? itemRefs.current.get(itemAktif) : null;
+
+      if (!item) {
+        setIndikator((sebelumnya) => ({
+          ...sebelumnya,
+          visible: false,
+        }));
+        return;
+      }
+
+      const navRect = nav.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
 
       setIndikator({
-        left: targetRect.left - navRect.left,
-        width: targetRect.width,
+        left: itemRect.left - navRect.left,
+        width: itemRect.width,
         visible: true,
       });
     };
@@ -71,8 +134,10 @@ export function Navigasi() {
     updateIndikator();
 
     const observer = new ResizeObserver(updateIndikator);
-    observer.observe(navElement);
-    observer.observe(targetElement);
+
+    observer.observe(nav);
+
+    itemRefs.current.forEach((item) => observer.observe(item));
 
     window.addEventListener("resize", updateIndikator);
 
@@ -80,7 +145,54 @@ export function Navigasi() {
       observer.disconnect();
       window.removeEventListener("resize", updateIndikator);
     };
-  }, [itemAktif]);
+  }, [itemAktif, pathname]);
+
+  // Animasi dropdown desktop.
+  useLayoutEffect(() => {
+    const dropdown = dropdownRef.current;
+
+    if (!menuTerbuka || !dropdown) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        dropdown,
+        {
+          autoAlpha: 0,
+          y: -10,
+          scale: 0.98,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.3,
+          ease: "power3.out",
+        },
+      );
+
+      gsap.fromTo(
+        dropdown.querySelectorAll("a"),
+        {
+          autoAlpha: 0,
+          y: 8,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.25,
+          stagger: 0.045,
+          delay: 0.08,
+          ease: "power2.out",
+        },
+      );
+    }, dropdown);
+
+    return () => ctx.revert();
+  }, [menuTerbuka]);
 
   // Tutup dropdown ketika klik di luar navigasi atau menekan Escape.
   useEffect(() => {
@@ -134,6 +246,7 @@ export function Navigasi() {
 
       {/* Cek Lowongan */}
       <Link
+        data-nav-entrance="item"
         ref={(element) => {
           if (element) itemRefs.current.set("cek", element);
           else itemRefs.current.delete("cek");
@@ -159,6 +272,7 @@ export function Navigasi() {
         return (
           <div key={group.label} className="relative">
             <button
+              data-nav-entrance="item"
               ref={(element) => {
                 if (element) {
                   tombolRef.current[index] = element;
@@ -206,8 +320,9 @@ export function Navigasi() {
 
             {terbuka && (
               <div
+                ref={dropdownRef}
                 id={menuId}
-                className="nav-dropdown-enter absolute top-full left-0 z-50 mt-4 w-60 pt-3"
+                className="absolute top-full left-0 z-50 mt-4 w-60 pt-3"
               >
                 <div className="overflow-hidden rounded-xl bg-paper p-2 shadow-xl shadow-slate-950/10">
                   {group.items.map((item) => {
@@ -237,7 +352,9 @@ export function Navigasi() {
         );
       })}
 
+      {/* Bantuan */}
       <Link
+        data-nav-entrance="action"
         ref={(element) => {
           if (element) {
             itemRefs.current.set("help", element);

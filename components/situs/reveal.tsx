@@ -51,13 +51,13 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.30, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(el);
 
     // Cadangan: konten tidak boleh tertinggal tak terlihat.
-    const cadangan = window.setTimeout(tampilkan, 1600);
+    const cadangan = window.setTimeout(tampilkan, 5000);
     return () => {
       observer.disconnect();
       window.clearTimeout(cadangan);
