@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
 
+import { ScrollTriggerRefresh } from "@/components/situs/scroll-trigger-refresh";
 import { Navigasi } from "@/components/situs/navigasi";
 import { NAV, NAV_LEGAL } from "@/components/situs/nav";
 import { GarisProgresGulir } from "@/components/situs/garis-progres";
@@ -25,6 +26,10 @@ export default function LayoutPublik({
       </a>
 
       <GarisProgresGulir />
+
+      <Suspense fallback={null}>
+        <ScrollTriggerRefresh />
+      </Suspense>
 
       <header className="sticky top-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
         <div
